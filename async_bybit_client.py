@@ -176,7 +176,7 @@ class AsyncBybitFuturesClient(BaseAsyncFuturesClient, BybitAPI):
         params = {
             "transferId": transfer_id,
             "coin": "USDT" if not coin else coin,
-            "amount": amount,
+            "amount": str(amount),
             "fromAccountType": from_account,
             "toAccountType": to_account
         }
