@@ -125,7 +125,7 @@ class AsyncBybitFuturesClient(BaseAsyncFuturesClient, BybitAPI):
                             wallet_balance_data_in_usdt = coin_data
                         if coin_data['walletBalance']:
                             coins[coin_data['coin']] = coin_data['walletBalance']
-                            logger.info(coin_data)
+                            logger.debug(coin_data)
 
                     if wallet_balance_data_in_usdt is None:
                         if logs_enabled:
@@ -151,7 +151,7 @@ class AsyncBybitFuturesClient(BaseAsyncFuturesClient, BybitAPI):
                     #                                                          Decimal(wallet_balance_data_in_usdt['totalPositionIM']) + \
                     #                                                          Decimal(wallet_balance_data_in_usdt['unrealisedPnl'])
                     wallet_balance_data['coins'] = coins
-                    logger.info(wallet_balance_data)
+                    logger.debug(wallet_balance_data)
                     return WalletData.model_validate(wallet_balance_data)
                 except Exception as e:
                     if logs_enabled:
@@ -169,7 +169,8 @@ class AsyncBybitFuturesClient(BaseAsyncFuturesClient, BybitAPI):
         """
         from_account, to_account: CONTRACT, FUND or UNIFIED
         """
-        logger.info('transfer %s USDT from %s to %s', amount, from_account, to_account)
+        coin = "USDT" if not coin else coin
+        logger.info('transfer %s %s from %s to %s (%s)', amount, coin, from_account, to_account, self.category)
 
         transfer_id = str(uuid.uuid4())
         params = {
