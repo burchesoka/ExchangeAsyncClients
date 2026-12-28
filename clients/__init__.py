@@ -1,4 +1,4 @@
-__version__ = "1.0.50"
+__version__ = "1.0.51"
 
 from .base import (
     BaseAsyncFuturesClient,
