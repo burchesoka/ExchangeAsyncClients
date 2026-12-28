@@ -1,6 +1,6 @@
 Metadata-Version: 2.4
 Name: async-futures-clients
-Version: 1.0.30
+Version: 1.0.51
 Summary: Async futures exchange clients for Bybit and Binance
 Requires-Python: >=3.11
 Description-Content-Type: text/markdown

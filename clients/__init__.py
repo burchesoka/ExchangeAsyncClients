@@ -1,3 +1,5 @@
+__version__ = "1.0.50"
+
 from .base import (
     BaseAsyncFuturesClient,
     PositionMode,
@@ -19,6 +21,7 @@ from .async_binance_websocket import AsyncBinanceWebsocket, test_binance_websock
 from .async_bingx_websocket import AsyncBingxWebsocket, test_bingx_websocket
 
 __all__ = [
+    "__version__",
     "BaseAsyncFuturesClient",
     "PositionMode",
     "Exchange",

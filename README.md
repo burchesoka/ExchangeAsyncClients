@@ -2,11 +2,38 @@
 
 Python modules for working with futures APIs of Bybit, BingX and Binance.
 
+## Push version tag
+git tag -a v1.0.50 -m "Release v1.0.50"
+git push origin v1.0.50
+
 ## Installation from GitHub
 
 ```bash
 pip install git+https://github.com/burchesoka/ExchangeAsyncClients.git
+
+pip install --force-reinstall --no-cache-dir git+https://github.com/burchesoka/ExchangeAsyncClients.git@v1.0.50
+
 ```
+
+## Version
+
+The version is available as `clients.__version__`:
+
+```python
+import clients
+
+print(clients.__version__)
+```
+
+Or without importing the package (reads the installed distribution metadata, no dependencies loaded):
+
+```python
+from importlib.metadata import version
+
+print(version("async-futures-clients"))
+```
+
+The single source of truth is `__version__` in `clients/__init__.py`; `pyproject.toml` reads it from there automatically at build time.
 
 ## Logging
 

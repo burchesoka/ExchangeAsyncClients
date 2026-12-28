@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "async-futures-clients"
-version = "1.0.50"
+dynamic = ["version"]
 description = "Async futures exchange clients for Bybit and Binance"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -33,6 +33,9 @@ py-modules = [
     "async_bingx_websocket",
     "logging_config",
 ]
+
+[tool.setuptools.dynamic]
+version = { attr = "clients.__version__" }
 
 [tool.setuptools.packages.find]
 where = ["."]
